@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   BadgeCheck,
   BadgeDollarSign,
+  Clock,
   GraduationCap,
   House,
   Laptop,
@@ -20,6 +21,7 @@ import { Mark } from "@/components/site/mark";
 import { Reveal } from "@/components/site/reveal";
 import {
   formatRp,
+  mapsHref,
   mbpsOf,
   orderMessage,
   waHref,
@@ -323,7 +325,18 @@ export function PublicSite({ site }: { site: SiteContent }) {
                 {site.brand.address ? (
                   <div>
                     <dt className="text-mist">Alamat</dt>
-                    <dd className="mt-1 text-base">{site.brand.address}</dd>
+                    <dd className="mt-1 text-base">
+                      {site.brand.address}
+                      <a
+                        className="focus-ring mt-1 flex w-fit items-center gap-1.5 rounded-full text-sm font-medium text-signal hover:underline"
+                        href={mapsHref(site.brand.address)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <MapPin className="size-4" aria-hidden />
+                        Buka di Google Maps
+                      </a>
+                    </dd>
                   </div>
                 ) : null}
                 <div>
@@ -337,13 +350,48 @@ export function PublicSite({ site }: { site: SiteContent }) {
       </main>
 
       <footer className="border-t border-foam/10 pb-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-mist md:flex-row md:items-center md:justify-between md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-sm text-mist md:grid-cols-[1.3fr_0.7fr_1.2fr] md:px-8">
           <div>
             <p className="font-display text-lg text-foam">{site.brand.name}</p>
-            <p>{site.brand.tagline}</p>
+            <p className="mt-1">{site.brand.tagline}</p>
+            <p className="mt-3 max-w-xs">Penyedia internet rumah untuk wilayah Pandeglang, Banten.</p>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <span>© {new Date().getFullYear()} {site.brand.name}</span>
+          <nav aria-label="Menu footer">
+            <p className="font-medium text-foam">Menu</p>
+            <ul className="mt-3 grid gap-2">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="focus-ring rounded hover:text-foam">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="font-medium text-foam">Hubungi kami</p>
+            <ul className="mt-3 grid gap-3">
+              {site.brand.address ? (
+                <li className="flex gap-2">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden />
+                  <a href={mapsHref(site.brand.address)} target="_blank" rel="noreferrer" className="hover:text-foam">
+                    {site.brand.address}
+                  </a>
+                </li>
+              ) : null}
+              {cs ? (
+                <li className="flex gap-2">
+                  <MessageCircle className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden />
+                  <a href={cs} target="_blank" rel="noreferrer" className="tabular-nums hover:text-foam">
+                    WhatsApp {site.brand.waNumber}
+                  </a>
+                </li>
+              ) : null}
+              <li className="flex gap-2">
+                <Clock className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden />
+                <span>Jam CS: {site.brand.hours}</span>
+              </li>
+            </ul>
           </div>
         </div>
         <div className="mx-auto max-w-6xl border-t border-foam/10 px-5 py-6 md:px-8">
@@ -362,6 +410,9 @@ export function PublicSite({ site }: { site: SiteContent }) {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="mx-auto max-w-6xl border-t border-foam/10 px-5 pt-6 text-sm text-mist md:px-8">
+          © {new Date().getFullYear()} {site.brand.name}. Seluruh hak cipta dilindungi.
         </div>
       </footer>
 

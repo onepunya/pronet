@@ -56,7 +56,7 @@ export const defaultContent: SiteContent = {
     about:
       "Mitra Pronet Media menghubungkan rumah ke internet yang enak dipakai sehari-hari: cukup kencang untuk meeting dan film, cukup tenang untuk tidak putus-putus, dan cukup masuk akal untuk tagihan keluarga.",
     logo: "/logo.png",
-    address: "",
+    address: "Cikeusik, Kec. Cikeusik, Kabupaten Pandeglang, Banten",
     hours: "Setiap hari, 08.00–21.00",
     waNumber: "089676358643",
     waGreeting: "Halo Mitra Pronet Media, saya ingin bertanya tentang layanan internet.",
@@ -65,14 +65,14 @@ export const defaultContent: SiteContent = {
     eyebrow: "Internet rumah untuk keluarga",
     title: "Cepat, stabil, dan murah untuk rumah Anda.",
     subtitle:
-      "Pilih paket, cek wilayah lewat WhatsApp, lalu lanjut pemasangan. Pemasangan dan pertanyaan dilayani langsung oleh CS — tanpa antre formulir yang berputar-putar.",
+      "Pilih paket, cek wilayah lewat WhatsApp, lalu lanjut pemasangan. Pemasangan dan pertanyaan dilayani langsung oleh CS — tanpa formulir yang rumit.",
     highlights: [
       { value: "Cepat", label: "Buat kerja, sekolah daring, dan streaming." },
       { value: "Stabil", label: "Koneksi yang bisa diandalkan tiap hari." },
       { value: "Murah", label: "Harga keluarga, tertulis jelas di paket." },
     ],
   },
-  announcement: "Gratis pemasangan untuk pemasangan baru. Chat WhatsApp, kami bantu cek wilayahmu.",
+  announcement: "Gratis pemasangan untuk pemasangan baru. Chat WhatsApp, kami bantu cek wilayah Anda.",
   packages: [
     {
       id: "hemat",
@@ -204,6 +204,10 @@ export const defaultContent: SiteContent = {
     },
   ],
 };
+
+export function mapsHref(address: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+}
 
 export function waDigits(input: string): string {
   let digits = input.replace(/\D/g, "");
