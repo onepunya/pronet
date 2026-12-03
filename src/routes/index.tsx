@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PublicSite } from "@/components/site/public-site";
-import { getSite } from "@/lib/site/functions";
+import { defaultContent } from "@/lib/site/content";
 
 const siteUrl = String(import.meta.env.VITE_SITE_URL ?? "").replace(/\/$/, "");
 const ogTitle = "MitraProNet — Cepat. Stabil. Murah.";
@@ -8,7 +8,6 @@ const ogDesc =
   "Internet rumah mulai Rp120.000/bulan, gratis pemasangan untuk pemasangan baru. Pesan paket lewat WhatsApp.";
 
 export const Route = createFileRoute("/")({
-  loader: () => getSite(),
   head: () => ({
     meta: [
       { title: "MitraProNet — Cepat. Stabil. Murah." },
@@ -34,19 +33,8 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: Home,
-  pendingComponent: Pending,
-  pendingMs: 400,
 });
 
 function Home() {
-  const data = Route.useLoaderData();
-  return <PublicSite site={data.content} />;
-}
-
-function Pending() {
-  return (
-    <div className="grid min-h-screen place-items-center">
-      <p className="font-display text-2xl tracking-tight">MitraProNet</p>
-    </div>
-  );
+  return <PublicSite site={defaultContent} />;
 }

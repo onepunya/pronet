@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   BadgeCheck,
   BadgeDollarSign,
@@ -345,9 +344,6 @@ export function PublicSite({ site }: { site: SiteContent }) {
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <span>© {new Date().getFullYear()} {site.brand.name}</span>
-            <Link to="/admin" className="focus-ring rounded-full hover:text-foam">
-              Kelola situs
-            </Link>
           </div>
         </div>
         <div className="mx-auto max-w-6xl border-t border-foam/10 px-5 py-6 md:px-8">
