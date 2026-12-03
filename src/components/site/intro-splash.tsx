@@ -87,22 +87,21 @@ export function IntroSplash({ name }: { name: string }) {
             strokeWidth="1"
           />
           <g className="intro-hub">
-            <circle cx={HUB.x} cy={HUB.y} r="30" fill="var(--color-ink)" />
-            <g transform={`translate(${HUB.x - 22} ${HUB.y - 22}) scale(1.375)`}>
-              <rect width="32" height="32" rx="8" fill="var(--color-signal)" />
-              <path
-                d="M5.5 21.5C9.2 9.2 22.8 9.2 26.5 21.5"
-                fill="none"
-                stroke="var(--color-ink)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <circle cx="16" cy="15.2" r="3" fill="var(--color-sand)" />
-            </g>
+            <clipPath id="intro-logo-clip">
+              <circle cx={HUB.x} cy={HUB.y} r="32" />
+            </clipPath>
+            <image
+              href="/logo.png"
+              x={HUB.x - 32}
+              y={HUB.y - 32}
+              width="64"
+              height="64"
+              clipPath="url(#intro-logo-clip)"
+            />
           </g>
         </svg>
 
-        <p className="rise mt-2 font-display text-3xl tracking-tight text-foam" style={{ animationDelay: "1.1s" }}>
+        <p className="rise mt-2 text-center font-display text-2xl tracking-tight text-foam sm:text-3xl" style={{ animationDelay: "1.1s" }}>
           {name}
         </p>
         <p className="rise mt-1 text-sm text-mist" style={{ animationDelay: "1.3s" }}>

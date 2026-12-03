@@ -65,7 +65,7 @@ export function CoverageSection({ site }: { site: SiteContent }) {
   const href = waHref(site.brand.waNumber, coverage.waMessage);
 
   return (
-    <section id="wilayah" className="scroll-mt-24 relative overflow-hidden bg-[#0e1a2f]">
+    <section id="wilayah" className="scroll-mt-24 relative overflow-hidden bg-[#eaf2ff]">
       <div className="radar-grid pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_1fr]">
         <div>

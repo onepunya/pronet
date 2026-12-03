@@ -116,7 +116,7 @@ export function PublicSite({ site }: { site: SiteContent }) {
       </header>
 
       <main id="beranda">
-        <section className="relative overflow-hidden">
+        <section className="relative overflow-hidden bg-gradient-to-b from-signal/10 to-transparent">
           <FiberField />
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
@@ -185,7 +185,7 @@ export function PublicSite({ site }: { site: SiteContent }) {
             <SectionTitle
               kicker="Katalog"
               title="Paket internet rumah"
-              text="Gratis pemasangan untuk pemasangan baru. Harga di bawah ini yang dikirim ke WhatsApp, CS MitraProNet yang membalas."
+              text="Gratis pemasangan untuk pemasangan baru. Harga di bawah ini yang dikirim ke WhatsApp, CS Mitra Pronet Media yang membalas."
             />
           </Reveal>
           {site.packages.length === 0 ? (
@@ -350,7 +350,7 @@ export function PublicSite({ site }: { site: SiteContent }) {
           <p className="text-sm text-mist">Didukung oleh</p>
           <ul className="mt-3 flex flex-wrap items-center gap-3">
             {partners.map((partner) => (
-              <li key={partner.src} className="grid h-16 place-items-center rounded-2xl bg-white px-4">
+              <li key={partner.src} className="grid h-16 place-items-center rounded-2xl border border-foam/10 bg-white px-4">
                 <img
                   src={partner.src}
                   alt={partner.name}
@@ -383,17 +383,19 @@ export function PublicSite({ site }: { site: SiteContent }) {
 function BrandLockup({ site }: { site: SiteContent }) {
   return (
     <>
-      {site.brand.logoDataUrl ? (
+      {site.brand.logo ? (
         <img
-          src={site.brand.logoDataUrl}
+          src={site.brand.logo}
           alt=""
-          className="h-10 w-auto max-w-28 object-contain"
+          width={40}
+          height={40}
+          className="size-10 shrink-0 rounded-full object-cover"
         />
       ) : (
         <Mark className="size-10 shrink-0" />
       )}
       <span className="min-w-0">
-        <span className="block truncate font-display text-lg leading-none tracking-tight">{site.brand.name}</span>
+        <span className="block truncate font-display text-base leading-none tracking-tight sm:text-lg">{site.brand.name}</span>
         <span className="mt-1 block truncate text-xs text-mist">{site.brand.tagline}</span>
       </span>
     </>

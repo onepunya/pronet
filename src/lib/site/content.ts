@@ -28,7 +28,7 @@ export type SiteContent = {
     name: string;
     tagline: string;
     about: string;
-    logoDataUrl: string | null;
+    logo: string;
     address: string;
     hours: string;
     waNumber: string;
@@ -51,15 +51,15 @@ export type SiteContent = {
 
 export const defaultContent: SiteContent = {
   brand: {
-    name: "MitraProNet",
+    name: "Mitra Pronet Media",
     tagline: "Cepat. Stabil. Murah.",
     about:
-      "MitraProNet menghubungkan rumah ke internet yang enak dipakai sehari-hari: cukup kencang untuk meeting dan film, cukup tenang untuk tidak putus-putus, dan cukup masuk akal untuk tagihan keluarga.",
-    logoDataUrl: null,
+      "Mitra Pronet Media menghubungkan rumah ke internet yang enak dipakai sehari-hari: cukup kencang untuk meeting dan film, cukup tenang untuk tidak putus-putus, dan cukup masuk akal untuk tagihan keluarga.",
+    logo: "/logo.png",
     address: "",
     hours: "Setiap hari, 08.00–21.00",
     waNumber: "089676358643",
-    waGreeting: "Halo MitraProNet, saya ingin bertanya tentang layanan internet.",
+    waGreeting: "Halo Mitra Pronet Media, saya ingin bertanya tentang layanan internet.",
   },
   hero: {
     eyebrow: "Internet rumah untuk keluarga",
@@ -152,7 +152,7 @@ export const defaultContent: SiteContent = {
     {
       id: "jaringan",
       title: "Didukung penyedia jaringan",
-      description: "MitraProNet berjalan dengan dukungan PT Lintas Network Solusi (LNS.NET) dan APJII.",
+      description: "Mitra Pronet Media berjalan dengan dukungan PT Lintas Network Solusi (LNS.NET) dan APJII.",
     },
   ],
   steps: [
@@ -165,11 +165,11 @@ export const defaultContent: SiteContent = {
     eyebrow: "Coverage Area",
     title: "Apakah Area Anda Sudah Terjangkau?",
     subtitle:
-      "Masukkan lokasi Anda dan kami akan membantu mengecek ketersediaan layanan MitraProNet di area Anda.",
+      "Masukkan lokasi Anda dan kami akan membantu mengecek ketersediaan layanan Mitra Pronet Media di area Anda.",
     buttonLabel: "Cek Coverage via WhatsApp",
     hint: "Tim kami akan membantu memeriksa ketersediaan jaringan di alamat Anda.",
     waMessage:
-      "Halo MitraProNet, saya ingin mengecek apakah layanan internet tersedia di area saya. Lokasi/alamat saya: ",
+      "Halo Mitra Pronet Media, saya ingin mengecek apakah layanan internet tersedia di area saya. Lokasi/alamat saya: ",
   },
   faqs: [
     {
