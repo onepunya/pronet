@@ -75,7 +75,7 @@ export function CoverageSection({ site }: { site: SiteContent }) {
             </span>
             {coverage.eyebrow}
           </p>
-          <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
+          <h2 className="mt-5 font-display text-4xl leading-[1.15] tracking-tight md:text-5xl">
             {coverage.title}
           </h2>
           <p className="mt-5 max-w-xl text-lg text-mist">{coverage.subtitle}</p>

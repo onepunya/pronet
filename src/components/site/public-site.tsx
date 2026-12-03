@@ -121,7 +121,7 @@ export function PublicSite({ site }: { site: SiteContent }) {
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <p className="rise text-sm font-medium text-signal">{site.hero.eyebrow}</p>
-              <h1 className="rise rise-2 mt-4 font-display text-4xl leading-none tracking-tight md:text-6xl">
+              <h1 className="rise rise-2 mt-4 font-display text-4xl leading-[1.12] tracking-tight md:text-6xl">
                 {site.hero.title}
               </h1>
               <p className="rise rise-3 mt-5 max-w-xl text-lg text-mist">{site.hero.subtitle}</p>
@@ -150,7 +150,7 @@ export function PublicSite({ site }: { site: SiteContent }) {
                       <li key={item.id}>
                         <div className="mb-2 flex items-baseline justify-between gap-3">
                           <span className="font-medium">{item.name}</span>
-                          <span className="font-display text-lg text-signal tabular-nums">{item.speed}</span>
+                          <span className="font-sans text-lg font-bold text-signal tabular-nums">{item.speed}</span>
                         </div>
                         <div className="h-2 overflow-hidden rounded-full bg-foam/10">
                           <div
@@ -265,7 +265,7 @@ export function PublicSite({ site }: { site: SiteContent }) {
             {site.steps.map((step, index) => (
               <Reveal key={step.id} delay={index * 90}>
                 <li className="card p-5">
-                  <span className="font-display text-3xl text-sand tabular-nums">
+                  <span className="font-sans text-3xl font-bold text-sand tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-4 font-display text-xl tracking-tight">{step.title}</h3>
@@ -395,7 +395,7 @@ function BrandLockup({ site }: { site: SiteContent }) {
         <Mark className="size-10 shrink-0" />
       )}
       <span className="min-w-0">
-        <span className="block truncate font-display text-base leading-none tracking-tight sm:text-lg">{site.brand.name}</span>
+        <span className="block truncate pb-0.5 font-display text-base leading-tight tracking-tight sm:text-lg">{site.brand.name}</span>
         <span className="mt-1 block truncate text-xs text-mist">{site.brand.tagline}</span>
       </span>
     </>
@@ -412,8 +412,8 @@ function PackageCard({ site, item }: { site: SiteContent; item: PackageItem }) {
           <span className="rounded-full bg-signal px-2.5 py-1 text-xs font-semibold text-ink">Unggulan</span>
         ) : null}
       </div>
-      <p className="mt-3 font-display text-3xl text-signal tabular-nums">{item.speed}</p>
-      <p className="mt-2 font-display text-2xl text-sand tabular-nums">
+      <p className="mt-3 font-sans text-3xl font-bold text-signal tabular-nums">{item.speed}</p>
+      <p className="mt-2 font-sans text-2xl font-bold text-sand tabular-nums">
         {formatRp(item.price)}
         <span className="ml-1 font-sans text-sm font-medium text-mist">{item.period}</span>
       </p>
