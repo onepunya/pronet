@@ -3,7 +3,7 @@ import { PublicSite } from "@/components/site/public-site";
 import { defaultContent, waDigits } from "@/lib/site/content";
 
 const siteUrl = String(import.meta.env.VITE_SITE_URL ?? "").replace(/\/$/, "");
-const ogTitle = "Mitra Pronet Media — Cepat. Stabil. Murah.";
+const ogTitle = "Mitra Pronet Media: Cepat. Stabil. Murah.";
 const ogDesc =
   "Internet rumah mulai Rp120.000/bulan, gratis pemasangan untuk pemasangan baru. Pesan paket lewat WhatsApp.";
 
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     scripts: [{ type: "application/ld+json", children: jsonLd }],
     meta: [
-      { title: "Mitra Pronet Media — Cepat. Stabil. Murah." },
+      { title: "Mitra Pronet Media: Cepat. Stabil. Murah." },
       {
         name: "description",
         content:
